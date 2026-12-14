@@ -19,6 +19,14 @@ Stack: Vite, React, TypeScript, Tailwind. The Vite `base` is `/zarasilife-protot
 
 An empty hash (`…/zarasilife-prototype/`) redirects to `#/digital/insights`.
 
+## Broker listings demo
+
+A separate static page for a Pune broker pitch. It is not part of the Zarasi Life prototype and does not use the React app.
+
+**Demo:** https://bhagyashree755.github.io/zarasilife-prototype/demo-broker/
+
+Files live in `public/demo-broker/`. Vite copies that folder into `dist` unchanged, so GitHub Pages serves it at `/zarasilife-prototype/demo-broker/`. How to edit listings, or point the page at a published Google Sheet CSV, is in `public/demo-broker/README.md`.
+
 Signup forms only route to `#/subscribe/thanks`. They do not post anywhere. The spot to replace is marked `BEEHIIV` in `src/components/SignupForm.tsx` (beehiiv embed, or a server-side call to the beehiiv subscriptions API). Do not put a beehiiv API key in the client.
 
 The author name links to the team page on the real site: https://zarasilife.com/team
