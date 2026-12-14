@@ -4,22 +4,22 @@ A clickable prototype of a website-first content funnel for [Zarasi Life](https:
 
 This repository does not change the live site. The live app stays on Lovable. Nothing here is wired to beehiiv, analytics, a payment provider, or a database.
 
-**Prototype:** https://bhagyashree755.github.io/zarasilife-prototype/
+**Prototype:** https://bhagyashree755.github.io/zarasilife-prototype/#/digital/insights
 
-Stack: Vite, React, TypeScript, Tailwind. Routes use `BrowserRouter` with base `/zarasilife-prototype/`. GitHub Pages serves `404.html` (a copy of `index.html`) so deep links resolve.
+Stack: Vite, React, TypeScript, Tailwind. The Vite `base` is `/zarasilife-prototype/` so assets load on GitHub Pages. Routes use `HashRouter` with no basename, because Pages does not serve a real SPA fallback. A direct load or refresh only works on the hash URLs below.
 
 ## Pages
 
 | Path | What it is |
 | --- | --- |
-| `/digital/insights` | Blog index. Issue 1 is the real article. Issues 2–4 are marked Coming soon. Newsletter signup at the bottom. |
-| `/digital/insights/checkout-audit` | Issue 1, “The 30-minute checkout audit” (Tue 5 Jan 2027, Shree Pagare). Stats and sources are the newsletter text. Signup sits mid-article and again at the end. Share: LinkedIn, X, WhatsApp, copy link. “Your next step” offers the free template, then the paid store audit. |
-| `/subscribe/thanks` | Thank-you page. Says they’re in. “Download the checkout audit template” points at `#template` and is labelled a placeholder. One soft link to the paid audit. |
-| `/digital/commerce-audit` | Single-offer paid audit. Problem, deliverables, three steps, a sample findings preview (not a real store), FAQ, and one primary action: **Book the paid audit**. Price is `₹[price]`. |
+| `#/digital/insights` | Blog index. Issue 1 is the real article. Issues 2–4 are marked Coming soon. Newsletter signup at the bottom. |
+| `#/digital/insights/checkout-audit` | Issue 1, “The 30-minute checkout audit” (Tue 5 Jan 2027, Shree Pagare). Stats and sources are the newsletter text. One signup, share buttons, and a “Your next step” block (free template, then the paid store audit). |
+| `#/subscribe/thanks` | Thank-you page. Says they’re in. “Download the checkout audit template” scrolls to the on-page placeholder (the file is not attached). One soft link to the paid audit. |
+| `#/digital/commerce-audit` | Single-offer paid audit. Problem, deliverables, three steps, a sample findings preview (not a real store), FAQ, and one primary action: **Book the paid audit**. Price is `₹[price]`. |
 
-`/` redirects to `/digital/insights`.
+An empty hash (`…/zarasilife-prototype/`) redirects to `#/digital/insights`.
 
-Signup forms only route to `/subscribe/thanks`. They do not post anywhere. The spot to replace is marked `BEEHIIV` in `src/components/SignupForm.tsx` (beehiiv embed, or a server-side call to the beehiiv subscriptions API). Do not put a beehiiv API key in the client.
+Signup forms only route to `#/subscribe/thanks`. They do not post anywhere. The spot to replace is marked `BEEHIIV` in `src/components/SignupForm.tsx` (beehiiv embed, or a server-side call to the beehiiv subscriptions API). Do not put a beehiiv API key in the client.
 
 The author name links to the team page on the real site: https://zarasilife.com/team
 
@@ -38,7 +38,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173/zarasilife-prototype/`.
+Open `http://localhost:5173/zarasilife-prototype/#/digital/insights`.
 
 ```bash
 npm run build
@@ -63,14 +63,14 @@ GitHub Discussions is also off, and it could not be enabled from here. The artic
 
 Do this only after the flow is accepted. Do not paste this prototype over the live Lovable project until then.
 
-1. In the Lovable app (Vite + React + TypeScript + Tailwind, already the stack), add the same four routes. Lovable serves from `/`, so remove `base` in `vite.config.ts`, `routerBasename()`, and the `404.html` copy in the build. Keep `BrowserRouter` without a basename.
-2. Copy `src/components`, `src/pages`, `src/data/article.ts`, and the colour / type tokens in `tailwind.config.js` and `src/index.css`. The tokens match the live digital page: plum `#4a1238`, burgundy `#5c183d`, rose `#b85c82`, cream `#fbf7f3`, ivory `#fffdfc`, ink `#211a20`, muted `#6f646c`, gold `#b88a52`, Cormorant for headings, Inter for text.
+1. In the Lovable app (Vite + React + TypeScript + Tailwind, already the stack), add the same four routes as real paths (`/digital/insights`, and so on). Lovable serves from `/`, so switch `HashRouter` back to `BrowserRouter` with no basename, and remove `base` in `vite.config.ts`. The hash prefix exists only for GitHub Pages.
+2. Copy `src/components`, `src/pages`, `src/data/article.ts`, and the tokens in `tailwind.config.js` and `src/index.css`. The reading system is documented in `DESIGN-SYSTEM.md`: Newsreader for long text, Inter for UI, near-white paper, near-black ink, and one pine accent. It does not reuse the live site’s plum, cream, and gold.
 3. Remove the “Prototype for review” banner.
 4. Replace `SignupForm`’s `navigate("/subscribe/thanks")` with the beehiiv embed or a server function that calls beehiiv. Keep the thank-you route.
 5. Point **Download the checkout audit template** at the real file. Delete the `#template` placeholder note.
 6. Replace `₹[price]` when the price is decided, and decide the free 30-minute call before copying that link.
 7. Replace `Comments` with Hyvor Talk or the site’s own comments. Delete the example threads.
-8. The booking form on `/digital/commerce-audit` only sets local state. Connect it to whatever will take payment. Do not ship a secret in the client.
+8. The booking form on the commerce audit page only sets local state. Connect it to whatever will take payment. Do not ship a secret in the client.
 9. Header **About** and **Team** currently point at the live site. Inside Lovable they should point at the real in-app routes (`/team`, and the digital page sections).
 10. There is no analytics in this repo on purpose. Add it in Lovable only under the existing consent pattern. Do not copy a measurement ID into this prototype.
 
