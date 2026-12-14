@@ -2,23 +2,32 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { asset } from "../lib/paths";
 
-const linkClass =
-  "text-[0.72rem] uppercase tracking-[0.18em] text-muted transition-colors hover:text-plum xl:tracking-[0.2em]";
-
-const externalClass =
-  "text-[0.72rem] uppercase tracking-[0.18em] text-muted transition-colors hover:text-plum xl:tracking-[0.2em]";
-
-function itemClass(active: boolean) {
-  return active ? `${linkClass} text-plum` : linkClass;
+function ctaFor(pathname: string): { to: string; label: string } | null {
+  if (pathname.startsWith("/digital/commerce-audit")) {
+    return { to: "/digital/commerce-audit#book", label: "Book the paid audit" };
+  }
+  if (pathname.startsWith("/subscribe/thanks")) {
+    return null;
+  }
+  if (pathname.startsWith("/digital/insights/checkout-audit")) {
+    return { to: "/digital/insights/checkout-audit#subscribe", label: "Get the free template" };
+  }
+  return { to: "/digital/insights#subscribe", label: "Subscribe" };
 }
+
+const navClass = ({ isActive }: { isActive: boolean }) =>
+  `inline-flex min-h-11 items-center px-3 text-base font-medium ${
+    isActive ? "text-accent underline decoration-2 underline-offset-8" : "text-ink hover:text-accent hover:underline hover:decoration-1 hover:underline-offset-8"
+  }`;
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const cta = ctaFor(location.pathname);
 
   useEffect(() => {
     setOpen(false);
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     if (!open) return;
@@ -30,114 +39,62 @@ export function Header() {
   }, [open]);
 
   return (
-    <header
-      className="sticky top-0 z-40 border-b border-[color:var(--zd-line)] bg-[color-mix(in_oklab,var(--zd-ivory)_88%,transparent)] backdrop-blur-md"
-    >
-      <div className="mx-auto flex h-16 max-w-site items-center justify-between px-4 md:px-10 xl:px-16">
-        <Link
-          to="/digital/insights"
-          className="inline-flex items-center gap-3"
-          aria-label="Zarasi Life, insights"
-        >
-          <img
-            src={asset("zd-badge.png")}
-            alt=""
-            width={40}
-            height={40}
-            className="h-10 w-10"
-          />
-          <span className="font-serif text-[1.35rem] leading-none tracking-[-0.02em] text-plum">
-            Zarasi Life
-          </span>
+    <header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-site items-center justify-between gap-3 px-4 md:px-8">
+        <Link to="/digital/insights" className="inline-flex min-h-11 items-center gap-2.5" aria-label="Zarasi Life, insights">
+          <img src={asset("zd-badge.png")} alt="" width={36} height={36} className="h-9 w-9" />
+          <span className="text-base font-semibold tracking-tight text-ink">Zarasi Life</span>
         </Link>
 
-        <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="Primary">
-          <NavLink to="/digital/insights" className={({ isActive }) => itemClass(isActive)}>
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+          <NavLink to="/digital/insights" className={navClass}>
             Insights
           </NavLink>
-          <NavLink
-            to="/digital/commerce-audit"
-            className="text-[0.72rem] uppercase tracking-[0.18em] text-plum transition-opacity hover:opacity-80 xl:tracking-[0.2em]"
-          >
-            Commerce Audit
+          <NavLink to="/digital/commerce-audit" className={navClass}>
+            Store audit
           </NavLink>
-          <a className={externalClass} href="https://zarasilife.com/digital#about" target="_blank" rel="noreferrer">
-            About
-          </a>
-          <a className={externalClass} href="https://zarasilife.com/team" target="_blank" rel="noreferrer">
-            Team
-          </a>
-          <Link
-            to="/digital/insights#subscribe"
-            className="bg-plum px-5 py-2.5 text-[0.68rem] uppercase tracking-[0.22em] text-cream transition-opacity hover:opacity-85 xl:tracking-[0.24em]"
-          >
-            Subscribe
-          </Link>
+          {cta ? (
+            <Link to={cta.to} className="btn ml-3">
+              {cta.label}
+            </Link>
+          ) : null}
         </nav>
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center border border-line md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((value) => !value)}
         >
-          <span className="block w-6 space-y-[5px]" aria-hidden="true">
-            <span className="block h-px bg-ink" />
-            <span className="block h-px bg-ink" />
-            <span className="block h-px bg-ink" />
+          <span className="block w-5 space-y-[5px]" aria-hidden="true">
+            <span className="block h-0.5 bg-ink" />
+            <span className="block h-0.5 bg-ink" />
+            <span className="block h-0.5 bg-ink" />
           </span>
         </button>
       </div>
 
+      {cta ? (
+        <div className="border-t border-line px-4 py-3 md:hidden">
+          <Link to={cta.to} className="btn btn-block" onClick={() => setOpen(false)}>
+            {cta.label}
+          </Link>
+        </div>
+      ) : null}
+
       {open ? (
-        <nav
-          id="mobile-nav"
-          className="border-t border-[color:var(--zd-line)] bg-ivory px-4 py-4 lg:hidden"
-          aria-label="Mobile"
-        >
-          <div className="flex flex-col">
-            <NavLink
-              to="/digital/insights"
-              className="py-3 text-sm uppercase tracking-[0.2em] text-ink"
-              onClick={() => setOpen(false)}
-            >
-              Insights
-            </NavLink>
-            <NavLink
-              to="/digital/commerce-audit"
-              className="py-3 text-sm uppercase tracking-[0.2em] text-plum"
-              onClick={() => setOpen(false)}
-            >
-              Commerce Audit
-            </NavLink>
-            <a
-              href="https://zarasilife.com/digital#about"
-              target="_blank"
-              rel="noreferrer"
-              className="py-3 text-sm uppercase tracking-[0.2em] text-muted"
-              onClick={() => setOpen(false)}
-            >
-              About
-            </a>
-            <a
-              href="https://zarasilife.com/team"
-              target="_blank"
-              rel="noreferrer"
-              className="py-3 text-sm uppercase tracking-[0.2em] text-muted"
-              onClick={() => setOpen(false)}
-            >
-              Team
-            </a>
-            <Link
-              to="/digital/insights#subscribe"
-              className="mt-3 bg-plum px-5 py-4 text-center text-[0.7rem] uppercase tracking-[0.24em] text-cream"
-              onClick={() => setOpen(false)}
-            >
-              Subscribe
-            </Link>
-          </div>
+        <nav id="mobile-nav" className="border-t border-line bg-bg px-4 py-2 md:hidden" aria-label="Mobile">
+          <NavLink to="/digital/insights" className="flex min-h-11 items-center text-base font-medium text-ink" onClick={() => setOpen(false)}>
+            Insights
+          </NavLink>
+          <NavLink to="/digital/commerce-audit" className="flex min-h-11 items-center text-base font-medium text-ink" onClick={() => setOpen(false)}>
+            Store audit
+          </NavLink>
+          <a href="https://zarasilife.com/team" target="_blank" rel="noreferrer" className="flex min-h-11 items-center text-base text-accent underline" onClick={() => setOpen(false)}>
+            Team
+          </a>
         </nav>
       ) : null}
     </header>

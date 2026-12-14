@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 const buttonClass =
-  "inline-flex min-h-11 items-center justify-center border border-[color:var(--zd-line)] px-3 py-2 text-[0.68rem] uppercase tracking-[0.16em] text-plum transition-colors hover:border-gold";
+  "inline-flex min-h-11 items-center justify-center border border-line bg-surface px-3 text-sm font-semibold text-accent hover:bg-bg";
 
 export function ShareBar({ title }: { title: string }) {
   const [copied, setCopied] = useState(false);
@@ -38,9 +38,7 @@ export function ShareBar({ title }: { title: string }) {
         type="button"
         className={buttonClass}
         onClick={() =>
-          openShare(
-            `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl())}`,
-          )
+          openShare(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl())}`)
         }
       >
         LinkedIn
@@ -59,9 +57,7 @@ export function ShareBar({ title }: { title: string }) {
       <button
         type="button"
         className={buttonClass}
-        onClick={() =>
-          openShare(`https://wa.me/?text=${encodeURIComponent(`${text} ${pageUrl()}`)}`)
-        }
+        onClick={() => openShare(`https://wa.me/?text=${encodeURIComponent(`${text} ${pageUrl()}`)}`)}
       >
         WhatsApp
       </button>

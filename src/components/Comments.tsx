@@ -28,34 +28,28 @@ export function Comments() {
   }
 
   return (
-    <section aria-labelledby="comments-title" className="mt-16 border-t border-[color:var(--zd-line)] pt-12">
-      <p className="text-[0.66rem] uppercase tracking-[0.28em] text-gold">Discussion</p>
-      <h2
-        id="comments-title"
-        className="mt-3 font-serif text-3xl tracking-[-0.02em] text-plum sm:text-4xl"
-      >
+    <section aria-labelledby="comments-title" className="mt-16 border-t border-line pt-12">
+      <h2 id="comments-title" className="display text-4xl md:text-5xl">
         Comments
       </h2>
-      <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
-        Example comments, for the layout only. They are not from readers. The live comments tool
-        is still undecided: Hyvor Talk, or comments built into the site.
+      <p className="reading mt-4 max-w-measure">
+        Example comments, for the layout only. They are not from readers. The live comments tool is still undecided:
+        Hyvor Talk, or comments built into the site.
       </p>
       <ol className="mt-8 space-y-4">
         {EXAMPLES.map((comment) => (
-          <li key={comment.name} className="border border-[color:var(--zd-line)] bg-ivory p-5">
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="font-medium text-ink">{comment.name}</span>
-              <span className="text-xs uppercase tracking-[0.16em] text-muted">{comment.role}</span>
-              <span className="border border-gold/60 px-2 py-0.5 text-[0.62rem] uppercase tracking-[0.18em] text-gold">
-                Example
-              </span>
+          <li key={comment.name} className="card p-5">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span className="font-semibold text-ink">{comment.name}</span>
+              <span className="text-sm text-muted">{comment.role}</span>
+              <span className="border border-line px-2 py-1 text-sm font-semibold text-ink">Example</span>
             </div>
-            <p className="mt-3 leading-relaxed text-ink">{comment.body}</p>
+            <p className="reading mt-3">{comment.body}</p>
           </li>
         ))}
       </ol>
       <form onSubmit={onSubmit} method="post" action="#comments" className="mt-8">
-        <label htmlFor="comment-body" className="text-[0.66rem] uppercase tracking-[0.28em] text-muted">
+        <label htmlFor="comment-body" className="text-sm font-semibold text-ink">
           Add a comment
         </label>
         <textarea
@@ -64,16 +58,13 @@ export function Comments() {
           required
           rows={4}
           placeholder="Write an example comment"
-          className="mt-3 w-full resize-y border border-[color:var(--zd-line)] bg-transparent px-3 py-3 text-base text-ink focus:outline-none"
+          className="field mt-2 resize-y"
         />
-        <button
-          type="submit"
-          className="mt-4 border border-plum px-6 py-3 text-[0.7rem] uppercase tracking-[0.22em] text-plum transition-colors hover:bg-cream"
-        >
+        <button type="submit" className="btn btn-quiet mt-4">
           Post comment
         </button>
         {note ? (
-          <p className="mt-4 text-sm text-plum" role="status">
+          <p className="mt-4 text-base text-ink" role="status">
             {note}
           </p>
         ) : null}

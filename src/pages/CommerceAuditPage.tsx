@@ -42,14 +42,20 @@ const STEPS = [
 const FINDINGS = [
   {
     area: "Cost",
+    level: "high",
+    label: "High impact",
     finding: "Shipping appears only after the address step. The last total is not the total the cart showed.",
   },
   {
     area: "Trust",
+    level: "high",
+    label: "High impact",
     finding: "The payment step names no provider. Returns are two menus away from the cart.",
   },
   {
     area: "Friction",
+    level: "medium",
+    label: "Medium impact",
     finding: "An account is required before payment, and the form asks for more than the order needs.",
   },
 ];
@@ -94,228 +100,163 @@ export function CommerceAuditPage() {
   }
 
   return (
-    <>
-      <section className="relative overflow-hidden bg-cream">
-        <div className="zd-aurora" aria-hidden="true" />
-        <div className="relative mx-auto max-w-site px-4 pb-16 pt-12 md:px-10 md:pb-24 md:pt-20 xl:px-16">
-          <p className="text-[0.66rem] uppercase tracking-[0.28em] text-gold sm:tracking-[0.34em]">
-            Zarasi store audit
-          </p>
-          <h1 className="mt-5 max-w-4xl font-serif text-[2.2rem] leading-[1.05] tracking-[-0.02em] text-plum sm:text-5xl lg:text-[4.25rem]">
-            A written audit of your store. One offer.
-          </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
-            Checkout, cost, trust and friction. Reviewed on a phone, returned as a fixed-scope
-            note you can hand to the person who will fix it.
-          </p>
-          <p className="mt-8 inline-flex items-baseline gap-3 border border-gold/70 bg-ivory px-4 py-3">
-            <span className="font-sans text-3xl font-medium tracking-normal text-plum">₹[price]</span>
-            <span className="text-[0.66rem] uppercase tracking-[0.18em] text-gold">Placeholder</span>
-          </p>
-          <div className="mt-8">
-            <a
-              href="#book"
-              className="inline-block bg-plum px-6 py-4 text-center text-[0.7rem] uppercase tracking-[0.2em] text-cream transition-opacity hover:opacity-85 sm:px-8 sm:tracking-[0.26em]"
-            >
-              Book the paid audit
-            </a>
-          </div>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
-            <a href="#free-call" className="underline decoration-gold underline-offset-4">
-              A free 30-minute call
-            </a>{" "}
-            is not this offer. Whether to keep one is still undecided.
-          </p>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-site px-4 py-16 md:px-10 md:py-24 xl:px-16">
-        <p className="text-[0.66rem] uppercase tracking-[0.28em] text-gold sm:tracking-[0.34em]">
-          The problem
+    <div className="mx-auto max-w-site px-4 py-12 md:px-8 md:py-16">
+      <header className="max-w-3xl">
+        <p className="kicker">Zarasi store audit</p>
+        <h1 className="display mt-4 text-5xl sm:text-6xl lg:text-7xl">A written audit of your store. One offer.</h1>
+        <p className="reading mt-6 max-w-measure">
+          Checkout, cost, trust and friction. Reviewed on a phone, returned as a fixed-scope note you can hand to the
+          person who will fix it.
         </p>
-        <h2 className="mt-4 max-w-3xl font-serif text-4xl leading-tight tracking-[-0.02em] text-plum sm:text-5xl">
-          Most carts leave before they pay. The reasons are rarely the button colour.
-        </h2>
-        <div className="mt-8 max-w-3xl space-y-5 text-base leading-relaxed text-muted md:text-lg">
+        <p className="rule-accent mt-8 inline-block pt-4">
+          <span className="block text-sm font-semibold text-ink">Price</span>
+          <span className="mt-1 block text-4xl font-semibold tracking-tight text-ink">₹[price]</span>
+          <span className="mt-1 block text-base text-muted">Placeholder. Not set yet.</span>
+        </p>
+        <p className="mt-8 max-w-measure text-base leading-7 text-ink">
+          <a href="#free-call" className="link">
+            A free 30-minute call
+          </a>{" "}
+          is not this offer. Whether to keep one is still undecided.
+        </p>
+      </header>
+
+      <section className="mt-16 max-w-3xl">
+        <h2 className="display text-4xl md:text-5xl">The problem</h2>
+        <div className="reading mt-6 max-w-measure space-y-5">
           <p>
-            Shoppers cite extra cost, slow delivery, trust, a forced account, and a checkout that
-            runs too long. You can see the obvious breaks yourself in half an hour.{" "}
-            <Link
-              to="/digital/insights/checkout-audit"
-              className="text-plum underline decoration-gold underline-offset-4"
-            >
+            Most carts leave before they pay. The reasons are rarely the button colour. Shoppers cite extra cost, slow
+            delivery, trust, a forced account, and a checkout that runs too long. You can see the obvious breaks
+            yourself in half an hour.{" "}
+            <Link to="/digital/insights/checkout-audit" className="link">
               Issue 1 is that half hour
             </Link>
             , with the numbers left as published.
           </p>
           <p>
-            The paid audit is for when you want that pass done for you, written down, and limited
-            to a single store. It is not a discovery call, and it is not an open-ended project.
+            The paid audit is for when you want that pass done for you, written down, and limited to a single store. It
+            is not a discovery call, and it is not an open-ended project.
           </p>
         </div>
       </section>
 
-      <section className="bg-cream">
-        <div className="mx-auto max-w-site px-4 py-16 md:px-10 md:py-24 xl:px-16">
-          <p className="text-[0.66rem] uppercase tracking-[0.28em] text-gold sm:tracking-[0.34em]">
-            What you get
-          </p>
-          <h2 className="mt-4 max-w-3xl font-serif text-4xl tracking-[-0.02em] text-plum sm:text-5xl">
-            Four things, then it stops.
-          </h2>
-          <ol className="mt-10 grid gap-6 md:grid-cols-2">
-            {DELIVERABLES.map((item, index) => (
-              <li key={item.title} className="border border-[color:var(--zd-line)] bg-ivory p-7 sm:p-9">
-                <p className="text-[0.62rem] tracking-[0.3em] text-rose">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-4 font-serif text-2xl tracking-[-0.02em] text-plum">{item.title}</h3>
-                <p className="mt-3 leading-relaxed text-muted">{item.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-site px-4 py-16 md:px-10 md:py-24 xl:px-16">
-        <p className="text-[0.66rem] uppercase tracking-[0.28em] text-gold sm:tracking-[0.34em]">
-          How it works
-        </p>
-        <h2 className="mt-4 font-serif text-4xl tracking-[-0.02em] text-plum sm:text-5xl">
-          Three steps.
+      <section className="mt-16 max-w-3xl" aria-labelledby="deliverables-heading">
+        <h2 id="deliverables-heading" className="display text-4xl md:text-5xl">
+          What you get
         </h2>
-        <ol className="mt-10 grid gap-px bg-[color:var(--zd-line)] md:grid-cols-3">
-          {STEPS.map((step) => (
-            <li key={step.n} className="bg-ivory p-7 sm:p-8">
-              <p className="font-serif text-5xl text-rose/70">{step.n}</p>
-              <h3 className="mt-4 text-[0.7rem] uppercase tracking-[0.28em] text-plum">{step.title}</h3>
-              <p className="mt-4 leading-relaxed text-muted">{step.body}</p>
+        <p className="reading mt-4">Four things, then it stops.</p>
+        <ol className="mt-6 divide-y divide-line border-y border-line">
+          {DELIVERABLES.map((item, index) => (
+            <li key={item.title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 py-6">
+              <span className="pt-1 text-sm font-semibold text-accent">{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <h3 className="text-xl font-semibold leading-snug text-ink">{item.title}</h3>
+                <p className="reading mt-2">{item.body}</p>
+              </div>
             </li>
           ))}
         </ol>
       </section>
 
-      <section className="bg-plum text-cream">
-        <div className="mx-auto max-w-site px-4 py-16 md:px-10 md:py-24 xl:px-16">
-          <p className="text-[0.66rem] uppercase tracking-[0.28em] text-gold sm:tracking-[0.34em]">
-            Sample findings preview
-          </p>
-          <h2 className="mt-4 max-w-3xl font-serif text-4xl tracking-[-0.02em] sm:text-5xl">
-            What the note looks like.
-          </h2>
-          <p className="mt-4 max-w-2xl text-sm uppercase tracking-[0.16em] text-gold">
-            Sample. Not a real store. Not a client.
-          </p>
-          <ul className="mt-10 grid gap-6 lg:grid-cols-3">
-            {FINDINGS.map((item) => (
-              <li key={item.area} className="border border-white/20 bg-white/5 p-7">
-                <p className="text-[0.66rem] uppercase tracking-[0.28em] text-gold">{item.area}</p>
-                <p className="mt-4 font-serif text-2xl leading-snug">{item.finding}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section className="mt-16 max-w-3xl">
+        <h2 className="display text-4xl md:text-5xl">How it works</h2>
+        <p className="reading mt-4">Three steps.</p>
+        <ol className="mt-6 grid gap-4 md:grid-cols-3">
+          {STEPS.map((step) => (
+            <li key={step.n} className="card p-6">
+              <p className="text-sm font-semibold text-accent">{step.n}</p>
+              <h3 className="mt-3 text-xl font-semibold text-ink">{step.title}</h3>
+              <p className="reading mt-3">{step.body}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      <section className="mx-auto max-w-3xl px-4 py-16 md:py-24">
-        <p className="text-[0.66rem] uppercase tracking-[0.28em] text-gold sm:tracking-[0.34em]">FAQ</p>
-        <h2 className="mt-4 font-serif text-4xl tracking-[-0.02em] text-plum sm:text-5xl">
-          Before you book.
-        </h2>
-        <div className="mt-8 divide-y divide-[color:var(--zd-line)] border-y border-[color:var(--zd-line)]">
+      <section className="mt-16">
+        <h2 className="display text-4xl md:text-5xl">Sample findings preview</h2>
+        <p className="reading mt-4 max-w-measure">
+          What the note looks like. Sample. Not a real store. Not a client.
+        </p>
+        <ul className="mt-8 grid gap-4 lg:grid-cols-3">
+          {FINDINGS.map((item) => (
+            <li key={item.area} className="card p-6">
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-base font-semibold text-ink">{item.area}</h3>
+                <span className={`tag tag-${item.level}`}>
+                  <span className="tag-dot" aria-hidden="true" />
+                  {item.label}
+                </span>
+              </div>
+              <p className="reading mt-3">{item.finding}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-16 max-w-3xl">
+        <h2 className="display text-4xl md:text-5xl">Before you book</h2>
+        <div className="mt-6 divide-y divide-line border-y border-line">
           {FAQS.map((item) => (
-            <details key={item.q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-baseline justify-between gap-4 font-serif text-2xl tracking-[-0.02em] text-plum">
+            <details key={item.q} className="group py-2">
+              <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-4 py-3 text-lg font-semibold text-ink">
                 {item.q}
-                <span className="font-sans text-sm text-gold group-open:hidden" aria-hidden="true">
+                <span className="text-accent group-open:hidden" aria-hidden="true">
                   +
                 </span>
-                <span className="hidden font-sans text-sm text-gold group-open:inline" aria-hidden="true">
+                <span className="hidden text-accent group-open:inline" aria-hidden="true">
                   –
                 </span>
               </summary>
-              <p className="mt-3 max-w-xl leading-relaxed text-muted">{item.a}</p>
+              <p className="reading max-w-measure pb-4">{item.a}</p>
             </details>
           ))}
         </div>
-        <p id="free-call" className="mt-8 text-sm leading-relaxed text-muted">
-          The live site still mentions a free 30-minute call. On this page it stays a side note.
-          Keeping or dropping that call is an open decision.
+        <p id="free-call" className="mt-8 max-w-measure text-base leading-7 text-ink">
+          The live site still mentions a free 30-minute call. On this page it stays a side note. Keeping or dropping
+          that call is an open decision.
         </p>
       </section>
 
-      <section id="book" className="bg-cream">
-        <div className="mx-auto max-w-site px-4 py-16 md:px-10 md:py-24 xl:px-16">
-          <div className="mx-auto max-w-xl border border-[color:var(--zd-line)] bg-ivory p-6 sm:p-10">
-            <p className="text-[0.66rem] uppercase tracking-[0.28em] text-gold">Book</p>
-            <h2 className="mt-3 font-serif text-4xl tracking-[-0.02em] text-plum">
-              Book the paid audit
-            </h2>
-            <p className="mt-3 font-sans text-3xl font-medium text-plum">
-              ₹[price]{" "}
-              <span className="font-sans text-xs font-normal uppercase tracking-[0.16em] text-gold">
-                Placeholder
-              </span>
+      <section id="book" className="mt-16 max-w-xl">
+        <div className="card p-6 sm:p-8">
+          <h2 className="display text-4xl">Book the paid audit</h2>
+          <p className="rule-accent mt-4 inline-block pt-3 text-3xl font-semibold text-ink">
+            ₹[price]
+            <span className="mt-1 block text-base font-normal text-muted">Placeholder. Not set yet.</span>
+          </p>
+          <p className="mt-4 text-base leading-7 text-ink">Nothing on this form is sent. Payment is not connected.</p>
+          {booked ? (
+            <p className="reading mt-8 border border-line bg-bg px-4 py-5" role="status">
+              This is a prototype. Nothing was booked and nothing was sent. When the price is set, this is where
+              payment and confirmation will go.
             </p>
-            <p className="mt-4 text-sm leading-relaxed text-muted">
-              Nothing on this form is sent. Payment is not connected.
-            </p>
-            {booked ? (
-              <p className="mt-8 border border-gold/60 bg-cream px-4 py-5 leading-relaxed text-plum" role="status">
-                This is a prototype. Nothing was booked and nothing was sent. When the price is
-                set, this is where payment and confirmation will go.
-              </p>
-            ) : (
-              <form onSubmit={onBook} method="post" action="#book" className="mt-8 space-y-6">
-                <div>
-                  <label htmlFor="book-name" className="text-[0.66rem] uppercase tracking-[0.22em] text-muted">
-                    Name
-                  </label>
-                  <input
-                    id="book-name"
-                    name="name"
-                    required
-                    autoComplete="name"
-                    className="mt-2 w-full border-b border-[color:var(--zd-line)] bg-transparent py-3 text-base focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="book-email" className="text-[0.66rem] uppercase tracking-[0.22em] text-muted">
-                    Email
-                  </label>
-                  <input
-                    id="book-email"
-                    name="email"
-                    type="email"
-                    required
-                    autoComplete="email"
-                    className="mt-2 w-full border-b border-[color:var(--zd-line)] bg-transparent py-3 text-base focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="book-store" className="text-[0.66rem] uppercase tracking-[0.22em] text-muted">
-                    Store URL
-                  </label>
-                  <input
-                    id="book-store"
-                    name="store"
-                    type="url"
-                    required
-                    placeholder="https://"
-                    className="mt-2 w-full border-b border-[color:var(--zd-line)] bg-transparent py-3 text-base focus:outline-none"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="bg-plum px-6 py-4 text-[0.7rem] uppercase tracking-[0.2em] text-cream transition-opacity hover:opacity-85 sm:px-8 sm:tracking-[0.26em]"
-                >
-                  Book the paid audit
-                </button>
-              </form>
-            )}
-          </div>
+          ) : (
+            <form onSubmit={onBook} method="post" action="#book" className="mt-8 space-y-5">
+              <div>
+                <label htmlFor="book-name" className="mb-2 block text-sm font-semibold text-ink">
+                  Name
+                </label>
+                <input id="book-name" name="name" required autoComplete="name" className="field" />
+              </div>
+              <div>
+                <label htmlFor="book-email" className="mb-2 block text-sm font-semibold text-ink">
+                  Email
+                </label>
+                <input id="book-email" name="email" type="email" required autoComplete="email" className="field" />
+              </div>
+              <div>
+                <label htmlFor="book-store" className="mb-2 block text-sm font-semibold text-ink">
+                  Store URL
+                </label>
+                <input id="book-store" name="store" type="url" required placeholder="https://" className="field" />
+              </div>
+              <button type="submit" className="btn">
+                Book the paid audit
+              </button>
+            </form>
+          )}
         </div>
       </section>
-    </>
+    </div>
   );
 }

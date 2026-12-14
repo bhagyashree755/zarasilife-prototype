@@ -64,7 +64,7 @@ GitHub Discussions is also off, and it could not be enabled from here. The artic
 Do this only after the flow is accepted. Do not paste this prototype over the live Lovable project until then.
 
 1. In the Lovable app (Vite + React + TypeScript + Tailwind, already the stack), add the same four routes. Lovable serves from `/`, so remove `base` in `vite.config.ts`, `routerBasename()`, and the `404.html` copy in the build. Keep `BrowserRouter` without a basename.
-2. Copy `src/components`, `src/pages`, `src/data/article.ts`, and the colour / type tokens in `tailwind.config.js` and `src/index.css`. The tokens match the live digital page: plum `#4a1238`, burgundy `#5c183d`, rose `#b85c82`, cream `#fbf7f3`, ivory `#fffdfc`, ink `#211a20`, muted `#6f646c`, gold `#b88a52`, Cormorant for headings, Inter for text.
+2. Copy `src/components`, `src/pages`, `src/data/article.ts`, and the tokens in `tailwind.config.js` and `src/index.css`. The reading system is documented in `DESIGN-SYSTEM.md`: Newsreader for long text, Inter for UI, near-white paper, near-black ink, and one pine accent. It does not reuse the live site’s plum, cream, and gold.
 3. Remove the “Prototype for review” banner.
 4. Replace `SignupForm`’s `navigate("/subscribe/thanks")` with the beehiiv embed or a server function that calls beehiiv. Keep the thank-you route.
 5. Point **Download the checkout audit template** at the real file. Delete the `#template` placeholder note.
