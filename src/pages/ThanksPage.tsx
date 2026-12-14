@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { InPageLink } from "../components/InPageLink";
 import { usePageTitle } from "../lib/title";
 
 export function ThanksPage() {
@@ -13,9 +14,9 @@ export function ThanksPage() {
           The weekly note is yours. Practical product and store-growth ideas, one a week. This prototype did not send
           or store your address.
         </p>
-        <a href="#template" className="btn mt-8">
+        <InPageLink id="template" className="btn mt-8">
           Download the checkout audit template
-        </a>
+        </InPageLink>
         <p className="mt-4 text-base text-muted">Placeholder link. The file is not attached yet.</p>
       </div>
 
@@ -23,8 +24,8 @@ export function ThanksPage() {
         <div className="card p-6 sm:p-8">
           <h2 className="display text-4xl">Checkout audit template</h2>
           <p className="reading mt-4">
-            This download is a placeholder (<code>#template</code>). No file is included in the prototype. In the real
-            site, the button will point at the sheet.
+            This download is a placeholder. No file is included in the prototype. In the real site, the button
+            will point at the sheet.
           </p>
         </div>
         <p className="reading mt-8">

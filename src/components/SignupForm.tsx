@@ -26,7 +26,7 @@ export function SignupForm({ id, heading, body, buttonLabel, children }: SignupF
   }
 
   return (
-    <form id={id} onSubmit={handleSubmit} method="post" action="#signup" className="card px-5 py-8 sm:px-8 sm:py-10">
+    <form id={id} onSubmit={handleSubmit} method="post" className="card px-5 py-8 sm:px-8 sm:py-10">
       <p className="kicker">Newsletter</p>
       <h2 className="display mt-3 text-4xl md:text-5xl">{heading}</h2>
       <p className="reading mt-4 max-w-measure">{body}</p>

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Comments } from "../components/Comments";
+import { InPageLink } from "../components/InPageLink";
 import { ReadingProgress } from "../components/ReadingProgress";
 import { ShareBar } from "../components/ShareBar";
 import { SignupForm } from "../components/SignupForm";
@@ -197,9 +198,9 @@ export function CheckoutAuditPage() {
                 The same ten lines, as a sheet you can copy. The form above is the subscribe step, and the thank-you
                 page holds the download.
               </p>
-              <a href="#subscribe" className="link mt-4 inline-flex min-h-11 items-center font-semibold">
+              <InPageLink id="subscribe" className="link mt-4 inline-flex min-h-11 items-center font-semibold">
                 Get the free template
-              </a>
+              </InPageLink>
             </div>
             <div className="border-t border-line px-5 py-7 sm:px-8 md:border-l md:border-t-0">
               <h3 className="text-xl font-semibold text-ink">Zarasi store audit</h3>

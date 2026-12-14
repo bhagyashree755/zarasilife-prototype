@@ -48,7 +48,7 @@ export function Comments() {
           </li>
         ))}
       </ol>
-      <form onSubmit={onSubmit} method="post" action="#comments" className="mt-8">
+      <form onSubmit={onSubmit} method="post" className="mt-8">
         <label htmlFor="comment-body" className="text-sm font-semibold text-ink">
           Add a comment
         </label>

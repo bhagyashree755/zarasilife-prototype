@@ -1,5 +1,6 @@
 import { FormEvent, useState } from "react";
 import { Link } from "react-router-dom";
+import { InPageLink } from "../components/InPageLink";
 import { usePageTitle } from "../lib/title";
 
 const DELIVERABLES = [
@@ -114,9 +115,9 @@ export function CommerceAuditPage() {
           <span className="mt-1 block text-base text-muted">Placeholder. Not set yet.</span>
         </p>
         <p className="mt-8 max-w-measure text-base leading-7 text-ink">
-          <a href="#free-call" className="link">
+          <InPageLink id="free-call" className="link">
             A free 30-minute call
-          </a>{" "}
+          </InPageLink>{" "}
           is not this offer. Whether to keep one is still undecided.
         </p>
       </header>
@@ -231,7 +232,7 @@ export function CommerceAuditPage() {
               payment and confirmation will go.
             </p>
           ) : (
-            <form onSubmit={onBook} method="post" action="#book" className="mt-8 space-y-5">
+            <form onSubmit={onBook} method="post" className="mt-8 space-y-5">
               <div>
                 <label htmlFor="book-name" className="mb-2 block text-sm font-semibold text-ink">
                   Name

@@ -1,18 +1,22 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { asset } from "../lib/paths";
+import { InPageLink } from "./InPageLink";
 
-function ctaFor(pathname: string): { to: string; label: string } | null {
+function ctaFor(pathname: string): { id: string; label: string } | null {
   if (pathname.startsWith("/digital/commerce-audit")) {
-    return { to: "/digital/commerce-audit#book", label: "Book the paid audit" };
+    return { id: "book", label: "Book the paid audit" };
   }
   if (pathname.startsWith("/subscribe/thanks")) {
     return null;
   }
   if (pathname.startsWith("/digital/insights/checkout-audit")) {
-    return { to: "/digital/insights/checkout-audit#subscribe", label: "Get the free template" };
+    return { id: "subscribe", label: "Get the free template" };
   }
-  return { to: "/digital/insights#subscribe", label: "Subscribe" };
+  if (pathname.startsWith("/digital/insights")) {
+    return { id: "subscribe", label: "Subscribe" };
+  }
+  return null;
 }
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
@@ -54,9 +58,9 @@ export function Header() {
             Store audit
           </NavLink>
           {cta ? (
-            <Link to={cta.to} className="btn ml-3">
+            <InPageLink id={cta.id} className="btn ml-3">
               {cta.label}
-            </Link>
+            </InPageLink>
           ) : null}
         </nav>
 
@@ -78,9 +82,9 @@ export function Header() {
 
       {cta ? (
         <div className="border-t border-line px-4 py-3 md:hidden">
-          <Link to={cta.to} className="btn btn-block" onClick={() => setOpen(false)}>
+          <InPageLink id={cta.id} className="btn btn-block" onClick={() => setOpen(false)}>
             {cta.label}
-          </Link>
+          </InPageLink>
         </div>
       ) : null}
 

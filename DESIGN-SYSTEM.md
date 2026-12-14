@@ -58,4 +58,4 @@ Buttons and nav links are at least 44px tall. Kickers are accent-coloured and si
 
 ## Routes
 
-Paths and the Vite `base` (`/zarasilife-prototype/`) are unchanged. The app uses `BrowserRouter`, which is what the live site already serves. Hash routes were not added.
+The Vite `base` stays `/zarasilife-prototype/` so built assets load on GitHub Pages. Routing is `HashRouter` with no basename. Direct loads use `#/digital/insights`, `#/digital/insights/checkout-audit`, `#/subscribe/thanks`, and `#/digital/commerce-audit`. In-page jumps scroll to an element and leave that route hash in place.
