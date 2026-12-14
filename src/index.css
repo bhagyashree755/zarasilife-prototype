@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --zd-plum: #4a1238;
+  --zd-burgundy: #5c183d;
+  --zd-rose: #b85c82;
+  --zd-cream: #fbf7f3;
+  --zd-ivory: #fffdfc;
+  --zd-ink: #211a20;
+  --zd-muted: #6f646c;
+  --zd-gold: #b88a52;
+  --zd-line: color-mix(in oklab, #4a1238 14%, transparent);
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--zd-ivory);
+  color: var(--zd-ink);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--zd-plum);
+  color: var(--zd-cream);
+}
+
+:focus-visible {
+  outline: 2px solid var(--zd-plum);
+  outline-offset: 3px;
+}
+
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.lede::first-letter {
+  font-family: Cormorant, Georgia, serif;
+  float: left;
+  font-size: 3.5rem;
+  line-height: 0.75;
+  padding: 0.35rem 0.45rem 0 0;
+  color: var(--zd-gold);
+}
+
+.zd-aurora {
+  position: absolute;
+  inset: -20%;
+  opacity: 0.5;
+  filter: blur(18px);
+  background:
+    radial-gradient(38% 44% at 22% 30%, #b85c8273, transparent 70%),
+    radial-gradient(40% 46% at 78% 26%, #4a123899, transparent 72%),
+    radial-gradient(34% 38% at 60% 80%, #b88a5252, transparent 70%);
+  animation: zd-drift 26s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes zd-drift {
+  0% {
+    transform: translate(-4%, -2%) scale(1.1);
+  }
+  50% {
+    transform: translate(4%, 3%) scale(1.18);
+  }
+  100% {
+    transform: translate(-4%, -2%) scale(1.1);
+  }
+}
+
+summary {
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .zd-aurora {
+    animation: none;
+  }
+}
